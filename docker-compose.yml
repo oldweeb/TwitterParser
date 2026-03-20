@@ -1,0 +1,19 @@
+services:
+  twitter-parser:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: twitter-parser
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      APP_CONFIG_PATH: /app/config/config.yaml
+      APP_ENV_PATH: /app/.env
+    volumes:
+      - ./config:/app/config:ro
+      - ./.env:/app/.env:ro
+      - ./data:/app/data
+      - ./logs:/app/logs
+    command: ["python", "-m", "app.main"]
+

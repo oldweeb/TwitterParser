@@ -1,0 +1,26 @@
+app:
+  polling_interval_seconds: 5
+  log_level: INFO
+
+telegram:
+  bot_token: "%{secrets.telegramBotToken}"
+  admin_user_ids:
+    - 858265484
+  admin_channel_id: "%{secrets.telegramAdminChannelId}"
+
+twitter:
+  bearer_token: "%{secrets.twitterBearerToken}"
+  base_url: "https://api.twitter.com"
+  request_timeout_seconds: 30
+  max_results_per_poll: 100
+  repeated_failure_threshold: 3
+
+storage:
+  accounts_file: "/app/data/monitored_accounts.json"
+  state_file: "/app/data/state.json"
+
+logging:
+  log_dir: "/app/logs"
+  rotation: "1 day"
+  retention: "2 days"
+
