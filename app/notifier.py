@@ -46,6 +46,14 @@ class TelegramNotifier:
         message = self._build_post_message(post)
         await self.send_message(account.target_chat_id, message, disable_preview=False)
 
+    async def send_filtered_post_notice(
+        self,
+        account: MonitoredAccount,
+        post: TweetPost,
+    ) -> None:
+        message = self._build_filtered_post_notice(account, post)
+        await self.send_message(self._admin_channel_id, message, disable_preview=False)
+
     async def send_admin_alert(self, message: str) -> None:
         text = f"<b>Critical application alert</b>\n\n{html.escape(truncate_text(message, 3500))}"
         await self.send_message(self._admin_channel_id, text, disable_preview=True)
@@ -95,6 +103,29 @@ class TelegramNotifier:
             f"<b>X Account:</b> {escaped_account}\n"
             f"<b>Name:</b> {escaped_name}\n"
             f"<b>Posted:</b> {escaped_timestamp}\n\n"
+            f"{escaped_text}\n\n"
+            f"<a href=\"{escaped_url}\">Open post on X</a>"
+        )
+
+    def _build_filtered_post_notice(
+        self,
+        account: MonitoredAccount,
+        post: TweetPost,
+    ) -> str:
+        escaped_account = html.escape(f"@{post.username}")
+        escaped_name = html.escape(post.display_name)
+        escaped_timestamp = html.escape(format_datetime(post.created_at))
+        escaped_keywords = html.escape(", ".join(account.keywords))
+        escaped_target_chat = html.escape(account.target_chat_id)
+        escaped_text = html.escape(truncate_text(post.text, 3000))
+        escaped_url = html.escape(post.url, quote=True)
+        return (
+            "<b>Filtered X post</b>\n\n"
+            f"<b>X Account:</b> {escaped_account}\n"
+            f"<b>Name:</b> {escaped_name}\n"
+            f"<b>Posted:</b> {escaped_timestamp}\n"
+            f"<b>Target chat:</b> {escaped_target_chat}\n"
+            f"<b>Keywords:</b> {escaped_keywords}\n\n"
             f"{escaped_text}\n\n"
             f"<a href=\"{escaped_url}\">Open post on X</a>"
         )

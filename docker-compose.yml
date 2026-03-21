@@ -4,6 +4,7 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: twitter-parser
+    user: "0:0"
     restart: unless-stopped
     env_file:
       - .env
@@ -16,4 +17,3 @@ services:
       - ./data:/app/data
       - ./logs:/app/logs
     command: ["python", "-m", "app.main"]
-

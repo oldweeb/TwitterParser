@@ -336,6 +336,14 @@ class TwitterForwarderApplication:
                     post.id,
                     format_keywords(account.keywords),
                 )
+                try:
+                    await self.notifier.send_filtered_post_notice(account, post)
+                except Exception:
+                    self.logger.exception(
+                        "Failed to send filtered-post notice username=%s post_id=%s",
+                        account.username,
+                        post.id,
+                    )
 
             self.state_store.mark_post_handled(account.username, post.id)
 
